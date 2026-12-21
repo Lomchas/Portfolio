@@ -1,5 +1,7 @@
 # 🚀 Daniel Losada — Full-Stack Portfolio
 
+[Portafolio](https://portfolio-daniellosada.vercel.app/web-portfolio) · [Hoja de vida](https://portfolio-daniellosada.vercel.app/cv) · [Código del sitio](https://github.com/Lomchas/Portfolio) · [Proyectos](https://github.com/Lomchas/portfolio-fullstack-ia) · [CRM](https://portfolio-fullstack-ia.vercel.app/)
+
 > 👨‍💻 Modern, animated, 3D-feel portfolio built with **Vue 3 + Vite + Sass**. Features dark/light themes, an animated starfield background, AI integrations section and a fully responsive design.
 
 ![Home](docs/screenshots/home.png)

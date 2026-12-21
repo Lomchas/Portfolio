@@ -333,7 +333,7 @@ title: "这就是自动化：看机器人工作",
     downloadPdf: "下载 PDF ⬇",
     download: "下载",
     downloadBottom: "下载 PDF ⬇",
-    openDrive: "在 Drive 中打开 ↗",
+    openPdf: "打开 PDF ↗",
     downloadHere: "在这里下载！⬇",
   },
   footer: {

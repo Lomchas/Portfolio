@@ -333,7 +333,7 @@ title: "This is automation: watch the robot work",
     downloadPdf: "Download PDF ⬇",
     download: "Download",
     downloadBottom: "Download PDF ⬇",
-    openDrive: "Open in Drive ↗",
+    openPdf: "Open PDF ↗",
     downloadHere: "Download it here! ⬇",
   },
   footer: {

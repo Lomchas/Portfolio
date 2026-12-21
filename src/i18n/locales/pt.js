@@ -333,7 +333,7 @@ title: "Isto é automatizar: veja o robô trabalhar",
     downloadPdf: "Baixar PDF ⬇",
     download: "Baixar",
     downloadBottom: "Baixar PDF ⬇",
-    openDrive: "Abrir no Drive ↗",
+    openPdf: "Abrir PDF ↗",
     downloadHere: "Baixe aqui! ⬇",
   },
   footer: {

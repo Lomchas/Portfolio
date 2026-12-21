@@ -333,7 +333,7 @@ title: "Esto es automatizar: mira al robot trabajar",
     downloadPdf: "Descargar PDF ⬇",
     download: "Descargar",
     downloadBottom: "Descargar PDF ⬇",
-    openDrive: "Abrir en Drive ↗",
+    openPdf: "Abrir PDF ↗",
     downloadHere: "¡Descárgalo aquí! ⬇",
   },
   footer: {
