@@ -1,91 +1,83 @@
-<template>
-  <div class="container-webPortfolio">
-    <div class="container-title" v-reveal>
-      <img :src="illustration3" alt="illustration3" loading="lazy" />
-      <h2 class="title">{{ t("projects.title") }}</h2>
-      <!-- Filtro por tipo de proyecto, generado con v-for. -->
-      <div class="nav-projects">
-        <button
-          v-for="type in projectTypes"
-          :key="type"
-          :class="{ active: currentProjectType === type }"
-          class="btn-kindOfProject"
-          @click="changeType(type)"
-        >
-          {{ t(`projects.${type}`) }}
-        </button>
-      </div>
-    </div>
-    <hr />
-    <div class="container-projects">
-      <div class="wrapper-projects">
-        <div class="project" v-for="(project, i) in projectsToShow" :key="project.name" v-reveal="(i % 2) * 100">
-          <div class="info">
-            <h3 class="name">{{ project.name }}</h3>
-            <p class="desc">{{ project.description }}</p>
-            <div class="wrapper-src">
-              <a
-                :href="project.url_repository"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-go go_repository"
-              >{{ t("projects.openRepo") }}</a>
-              <a
-                :href="project.url_deploy"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-go go_deploy"
-              >{{ currentProjectType === 'mobile' ? t("projects.tryApp") : t("projects.openDeploy") }}</a>
-            </div>
-          </div>
-          <div class="wrapper-illustration">
-            <img :src="project.img" :alt="project.name" loading="lazy" />
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</template>
-
 <script setup>
-/**
- * WebPortfolio.vue
- * ---------------------------------------------------------------
- * Vista del listado de proyectos con filtro por tipo.
- *
- * Migrado a <script setup>. Los botones de filtro se generan con
- * v-for desde la constante `projectTypes` y `projectsToShow` se
- * deriva con un computed dinámico (extensible a nuevos tipos).
- */
-import illustration3 from "../../../assets/illustrations/illustration3.png";
-import { computed, ref } from "vue";
-import { useState } from "../../../utils/globalState";
+import { computed } from "vue";
+import { useRoute, useRouter } from "vue-router";
 import { useI18n } from "../../../composables/useI18n";
-
+import { catalog, categories } from "./catalog";
 const { t } = useI18n();
-
-/** Tipos de proyecto disponibles (coinciden con las claves de la API). */
-const projectTypes = ["frontend", "backend", "mobile"];
-
-const state = useState();
-
-/** Tipo de proyecto seleccionado actualmente. */
-const currentProjectType = ref("frontend");
-
-const changeType = (type) => {
-  currentProjectType.value = type;
-};
-
-/**
- * Proyectos filtrados según el tipo seleccionado.
- * El fallback `?? []` evita errores si la API aún no respondió.
- */
-const projectsToShow = computed(() => {
-  const grouped = state.projects[0] ?? {};
-  return grouped[`${currentProjectType.value}_projects`] ?? [];
-});
+const route = useRoute(),
+  router = useRouter();
+const current = computed(() =>
+  categories.includes(route.query.area) ? route.query.area : "frontend",
+);
+const selection = computed(() =>
+  catalog.filter((project) => project.category === current.value),
+);
+function choose(area) {
+  if (area !== current.value)
+    router.replace({ query: { ...route.query, area } });
+}
 </script>
 
-<style lang="sass">
-@use './styles/webPortfolio.scss' as *
+<template>
+  <section class="work-gallery">
+    <div class="intro">
+      <h1>{{ t("projects.gallery") }}</h1>
+      <router-link to="/cv">{{ t("cv.title") }} ↗</router-link>
+    </div>
+    <div class="filters" role="group" :aria-label="t('projects.gallery')">
+      <button
+        v-for="key in categories"
+        :key="key"
+        :aria-pressed="key === current"
+        @click="choose(key)"
+      >
+        {{ t("projects." + key) }}
+      </button>
+    </div>
+    <div class="cards" aria-live="polite">
+      <article v-for="project in selection" :key="project.slug">
+        <a
+          class="shot"
+          target="_blank"
+          rel="noopener noreferrer"
+          :href="project.demo"
+          ><img
+            :src="project.image"
+            width="820"
+            height="490"
+            :alt="project.name"
+        /></a>
+        <div class="copy">
+          <small>{{ project.stack }}</small>
+          <h2>{{ project.name }}</h2>
+          <p>{{ t("projects." + project.slug) }}</p>
+          <div class="actions">
+            <a target="_blank" rel="noopener noreferrer" :href="project.demo"
+              >{{ t("projects.launch") }} ↗</a
+            >
+            <a target="_blank" rel="noopener noreferrer" :href="project.source"
+              >GitHub ↗</a
+            >
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="more">
+      <a
+        href="https://portfolio-fullstack-ia.vercel.app/"
+        target="_blank"
+        rel="noopener noreferrer"
+        >CRM · Next.js ↗</a
+      >
+      <a
+        href="https://github.com/Lomchas/portfolio-fullstack-ia"
+        target="_blank"
+        rel="noopener noreferrer"
+        >portfolio-fullstack-ia ↗</a
+      >
+    </div>
+  </section>
+</template>
+<style scoped lang="scss">
+@use "./styles/webPortfolio.scss";
 </style>

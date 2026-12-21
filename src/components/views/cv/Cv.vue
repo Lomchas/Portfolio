@@ -17,7 +17,7 @@
       </div>
 
       <div class="cv-actions">
-        <router-link class="btn-ghost" to="/web-portfolio">{{ t('projects.title') }}</router-link>
+        <router-link class="btn-ghost" to="/web-portfolio">{{ t('projects.gallery') }}</router-link>
         <a class="btn-ghost" href="https://github.com/Lomchas/portfolio-fullstack-ia" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         <button class="btn-ghost" type="button" @click="toggleFullscreen" :title="isFullscreen ? t('cv.exitFullscreen') : t('cv.fullscreen')">
           {{ isFullscreen ? "⤡ " + t('cv.exitFullscreen') : "⛶ " + t('cv.fullscreen') }}

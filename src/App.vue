@@ -4,7 +4,7 @@
     <Nav :small-navbar="isSmall" />
     <!-- v-if desmonta el spinner del DOM cuando no se necesita
          (libera nodos/memoria en vez de solo ocultarlo). -->
-    <Loading v-if="state.loading" />
+    <Loading v-if="state.loading && $route.name !== 'web-portfolio'" />
     <RouterView v-slot="{ Component }">
       <Transition name="page" mode="out-in">
         <component :is="Component" />
@@ -21,7 +21,7 @@
  * Componente raíz: orquesta el layout (Background3D, Nav, Loading,
  * vistas con transición, Footer) y realiza la carga inicial de datos.
  *
- * Las 3 peticiones iniciales se ejecutan EN PARALELO con Promise.all
+ * Las dos peticiones iniciales se ejecutan EN PARALELO con Promise.all
  * y el listener de scroll se limpia en onBeforeUnmount (sin leaks).
  */
 import Background3D from "./components/layout/background/Background3D.vue";
@@ -38,7 +38,6 @@ import {
 import {
   getAboutMeInformation,
   getHomeInformation,
-  getProjectsInformation,
 } from "./controllers/getAboutMeInformation";
 
 /** Indica si la página está desplazada (nav compacto). */
@@ -58,12 +57,11 @@ onMounted(() => {
   const hydrated = hydrateFromCache(state);
 
   // Peticiones en paralelo: reduce el tiempo de carga inicial
-  // de ~3x RTT a 1x RTT respecto a la versión secuencial.
+  // de ~2x RTT a 1x RTT respecto a la versión secuencial.
   // Cada service desactiva `loading` al terminar.
   Promise.all([
     getHomeInformation("/experiences", state),
     getAboutMeInformation("/aboutMe", state),
-    getProjectsInformation("/projects", state),
   ])
     .then(() => writeCache(state)) // revalida la caché con datos frescos
     .catch((err) => {

@@ -1,255 +1,148 @@
-// webPortfolio.scss — vista de proyectos (rediseño moderno)
-@use './webPortfolio@media.scss' as *;
-
-.container-webPortfolio {
-  width: 92vw;
-  max-width: 1300px;
+.work-gallery {
+  width: min(1100px, 92vw);
+  margin: 32px auto 58px;
+  color: var(--text);
+  font-family: var(--font-display, system-ui), system-ui, sans-serif;
+}
+.intro,
+.more,
+.filters,
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.intro,
+.more {
+  justify-content: space-between;
+}
+h1 {
+  font-size: clamp(28px, 4vw, 50px);
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+a {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 650;
+}
+a:hover {
+  text-decoration: underline;
+}
+.filters {
+  margin: 24px 0;
+  gap: 8px;
+}
+button,
+.actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 43px;
+  padding: 9px 18px;
+  font: inherit;
+  font-weight: 650;
+  font-size: 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+button[aria-pressed="true"],
+.actions a:first-child {
+  color: white;
+  background: linear-gradient(120deg, #315bcb, #7040bc);
+  border-color: transparent;
+}
+button:hover,
+.actions a:hover {
+  border-color: var(--accent);
+}
+.cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+article {
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  margin: 0 auto;
-
-  .container-title {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin-bottom: 24px;
-
-    img {
-      width: 130px;
-      margin-bottom: 10px;
-      animation: portfolio-float 6s ease-in-out infinite;
-    }
-
-    .title {
-      margin: 0 0 24px;
-      text-align: center;
-      font-family: var(--font-display);
-      font-size: clamp(1.8rem, 4vw, 2.6rem);
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    // Filtros tipo segmented control.
-    .nav-projects {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 8px;
-      padding: 6px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      backdrop-filter: var(--glass-blur);
-
-      .btn-kindOfProject {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        width: 120px;
-        height: 2.2rem;
-        background-color: transparent;
-        border: none;
-        border-radius: 10px;
-        color: var(--text-muted);
-        font-size: 12px;
-        font-weight: bold;
-        font-style: oblique;
-        font-family: var(--font-display);
-        text-transform: uppercase;
-        letter-spacing: 2px;
-        cursor: pointer;
-        transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-
-        &:hover {
-          color: var(--text);
-          background: var(--card-hover);
-        }
-      }
-
-      .active {
-        color: #fff;
-        background: linear-gradient(120deg, var(--accent), var(--accent-2));
-        box-shadow: 0 4px 18px var(--accent-glow);
-        transform: scale(1.04);
-
-        &:hover {
-          color: #fff;
-        }
-      }
-    }
-  }
-
-  .container-projects {
-    width: 100%;
-    margin: 20px 0 40px;
-    padding: 40px 48px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    backdrop-filter: var(--glass-blur);
-    border-radius: 24px;
-    box-shadow: var(--shadow);
-
-    .wrapper-projects {
-      display: flex;
-      flex-direction: column;
-      gap: 56px;
-
-      // Tarjeta de proyecto con hover que eleva y brilla.
-      .project {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 32px;
-        padding: 24px;
-        border-radius: 18px;
-        border: 1px solid transparent;
-        transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-
-        &:hover {
-          background: var(--card-hover);
-          border-color: var(--accent);
-          box-shadow: 0 10px 34px var(--accent-glow);
-          transform: translateY(-4px);
-        }
-
-        .info {
-          width: 50%;
-          margin: 0 8px;
-
-          .name {
-            margin: 0 0 16px;
-            font-size: 1.05rem;
-            font-weight: bold;
-            font-style: oblique;
-            font-family: var(--font-display);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            color: var(--accent);
-          }
-
-          .desc {
-            color: var(--text-muted);
-            line-height: 1.7;
-            font-size: 0.95rem;
-          }
-
-          .wrapper-src {
-            margin: 28px 0 0;
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            flex-wrap: wrap;
-
-            .btn-go {
-              padding: 9px 18px;
-              border-radius: 10px;
-              font-size: 13px;
-              font-family: var(--font-display);
-              transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-            }
-
-            .go_repository {
-              color: var(--text);
-              border: 1px solid var(--border);
-
-              &:hover {
-                border-color: var(--accent);
-                color: var(--accent);
-                transform: translateY(-2px);
-              }
-            }
-
-            .go_deploy {
-              color: #fff;
-              background: linear-gradient(120deg, var(--accent), var(--accent-2));
-              box-shadow: 0 4px 16px var(--accent-glow);
-
-              &:hover {
-                color: #fff;
-                transform: translateY(-2px) scale(1.03);
-                box-shadow: 0 8px 24px var(--accent-glow);
-              }
-            }
-          }
-        }
-
-        .wrapper-illustration {
-          width: 42%;
-          aspect-ratio: 18 / 9;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-
-          img {
-            width: 95%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center;
-            border-radius: 12px;
-            border: 1px solid var(--border);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 0.4s ease;
-          }
-
-          &:hover img {
-            transform: scale(1.04) rotate(0.5deg);
-            box-shadow: 0 16px 44px var(--accent-glow);
-          }
-        }
-      }
-
-      .project:nth-child(2n) {
-        flex-direction: row-reverse;
-      }
-    }
+  border: 1px solid var(--border);
+  background: var(--card);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--shadow);
+  border-radius: 21px;
+  overflow: hidden;
+}
+.shot {
+  overflow: hidden;
+  display: block;
+  background: #f4f5f8;
+}
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.32s;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shot:hover img {
+    transform: scale(1.025);
   }
 }
-
-@keyframes portfolio-float {
-  0%,
-  100% {
-    transform: translateY(0);
+.copy {
+  padding: 24px;
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  flex: 1;
+}
+h2 {
+  margin: 6px 0 10px;
+  font-size: 28px;
+  color: var(--text);
+}
+p {
+  margin: 0 0 22px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  font-size: 16px;
+}
+small {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--accent);
+}
+.actions {
+  margin-top: auto;
+}
+.more {
+  margin-top: 25px;
+}
+@media (max-width: 720px) {
+  .cards {
+    grid-template-columns: 1fr;
   }
-  50% {
-    transform: translateY(-10px);
+  .copy {
+    padding: 17px;
+  }
+  .filters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .work-gallery {
+    margin-top: 18px;
+  }
+  .actions {
+    gap: 8px;
+  }
+  .actions a,
+  button {
+    font-size: 13px;
+    padding: 9px 12px;
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .container-title img {
-    animation: none;
-  }
-}
-
-// ---- Responsive ----
-@media screen and (max-width: 900px) {
-  .container-webPortfolio .container-projects {
-    padding: 24px 18px;
-
-    .wrapper-projects {
-      gap: 32px;
-
-      .project {
-        flex-direction: column !important;
-        text-align: center;
-
-        .info {
-          width: 100%;
-
-          .wrapper-src {
-            justify-content: center;
-          }
-        }
-
-        .wrapper-illustration {
-          width: 90%;
-        }
-      }
-    }
-  }
-}
+.work-gallery :is(h1,h2,small,p,button,a){font-family:system-ui,sans-serif}
