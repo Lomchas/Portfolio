@@ -17,7 +17,7 @@ test('demos have images and link directly to project source', () => {
 test('all locales include project descriptions and labels', async () => {
   for (const locale of ['es','en','pt','zh']) {
     const { default: messages } = await import('../src/i18n/locales/' + locale + '.js')
-    for (const key of [...categories,'launch','gallery',...catalog.map(p => p.slug)]) {
+    for (const key of [...categories,'launch','gallery','quickTest','guide',...catalog.flatMap(p => [p.slug,p.slug+'Try'])]) {
       assert.ok(messages.projects[key],locale + ' ' + key)
     }
   }

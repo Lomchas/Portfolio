@@ -51,6 +51,10 @@ function choose(area) {
           <small>{{ project.stack }}</small>
           <h2>{{ project.name }}</h2>
           <p>{{ t("projects." + project.slug) }}</p>
+          <details>
+            <summary>{{ t("projects.quickTest") }}</summary>
+            <p>{{ t("projects." + project.slug + "Try") }}</p>
+          </details>
           <div class="actions">
             <a target="_blank" rel="noopener noreferrer" :href="project.demo"
               >{{ t("projects.launch") }} ↗</a
@@ -63,6 +67,7 @@ function choose(area) {
       </article>
     </div>
     <div class="more">
+      <a href="https://github.com/Lomchas/portfolio-fullstack-ia/blob/main/docs/CASOS.md" target="_blank" rel="noopener noreferrer">{{ t("projects.guide") }} ↗</a>
       <a
         href="https://portfolio-fullstack-ia.vercel.app/"
         target="_blank"

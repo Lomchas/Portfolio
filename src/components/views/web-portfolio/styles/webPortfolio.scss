@@ -146,3 +146,21 @@ small {
   }
 }
 .work-gallery :is(h1,h2,small,p,button,a){font-family:system-ui,sans-serif}
+
+details {
+  width: 100%;
+  margin: -6px 0 20px;
+  font-family: system-ui, sans-serif;
+  border-top: 1px solid var(--border);
+}
+summary {
+  cursor: pointer;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 650;
+  padding: 12px 0 4px;
+}
+details p {
+  font-size: 15px;
+  margin: 8px 0 0;
+}

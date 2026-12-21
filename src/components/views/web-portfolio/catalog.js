@@ -16,14 +16,12 @@ const entries = [
     "Reconix",
     "backend",
     "Next.js · REST · Node.js",
-    crm + "lib/services/reconix.mjs",
   ],
   [
     "ruta",
     "Ruta",
     "backend",
     "Next.js · REST · Held–Karp",
-    crm + "lib/services/ruta.mjs",
   ],
   ["campo", "Campo", "mobile", "PWA · IndexedDB · Camera"],
   ["conteo", "Conteo", "mobile", "PWA · BarcodeDetector · IndexedDB"],
@@ -36,10 +34,7 @@ export const catalog = entries.map(([slug, name, category, stack, path]) => ({
   name,
   category,
   stack,
-  source:
-    (path?.endsWith(".mjs")
-      ? repository.replace("/tree/", "/blob/")
-      : repository) + (path || crm + "public/lab/" + slug),
+  source: repository + (path || crm + "public/lab/" + slug),
   demo: origin + slug + "/index.html",
   image: "/projects/" + slug + ".webp",
 }));
