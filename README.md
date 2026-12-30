@@ -6,6 +6,24 @@
 
 ![Home](docs/screenshots/home.png)
 
+## Catálogo técnico / Technical catalog
+
+- [All eight cases](https://portfolio-daniellosada.vercel.app/web-portfolio)
+- Share a specific project: `/web-portfolio?area=backend&project=reconix` (replace category and slug as appropriate).
+- Filter by area or search by project name and technology. Existing CV links such as `?area=mobile` remain supported.
+- Each case identifies the workflow, verifiable output, pilot limitations, sample data, project source and case guide. These are demonstrators, not evidence of corporate deployment.
+
+Local verification (Node 22+):
+
+```sh
+npm ci
+node --test tests/catalog.test.mjs
+npm run build
+```
+
+Optional browser smoke test (Playwright and Chromium installed locally): `node tests/catalog-browser.mjs`.
+Set `CHROMIUM_PATH` only when using a custom browser executable. For an isolated Playwright install use `npx playwright install chromium --only-shell` after installing Playwright in your local test environment; this is not required for the build.
+
 ## 📖 Table of Contents
 - [✨ Features](#-features)
 - [🖼️ Screenshots](#️-screenshots)

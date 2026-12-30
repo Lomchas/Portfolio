@@ -164,3 +164,42 @@ details p {
   font-size: 15px;
   margin: 8px 0 0;
 }
+
+.intro-note {
+  max-width: 720px;
+  margin: 12px 0 0;
+  font-size: 15px;
+}
+.search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 14px;
+  font-family: system-ui, sans-serif;
+}
+.search label { width: 100%; font-size: 14px; font-weight: 650; }
+.search input {
+  box-sizing: border-box;
+  flex: 1 1 220px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+}
+.result-count { font-size: 14px; margin: 10px 0; }
+.empty { padding: 24px; border: 1px solid var(--border); border-radius: 18px; background: var(--card); }
+.cards.single { grid-template-columns: minmax(0, 1fr); max-width: 800px; margin: auto; }
+.case-details { margin: 12px 0 0; }
+.case-details dt { font-weight: 650; color: var(--text); margin: 12px 0 4px; }
+.case-details dd { margin: 0; line-height: 1.55; font-size: 15px; color: var(--text-muted); }
+.work-gallery :is(button,a,summary,input):focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.shot:focus-visible { outline-offset: -4px !important; }
+@media (max-width: 720px) {
+  .search input { flex-basis: 100%; width: 100%; }
+  .filters button { min-height: 44px; }
+}
