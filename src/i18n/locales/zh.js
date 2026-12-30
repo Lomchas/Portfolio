@@ -353,6 +353,8 @@ title: "这就是自动化：看机器人工作",
   },
   },
   contact: {
+    sendSuccess: "消息已发送。",
+    sendFailure: "无法确认发送，请稍后再试。",
     eyebrow: "— 联系我",
     title: "让我们一起创造",
     lead: "有项目、想法或自动化需求？告诉我，我会尽快回复。",

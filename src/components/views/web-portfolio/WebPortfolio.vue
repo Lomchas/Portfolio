@@ -3,6 +3,7 @@ import { computed } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { useI18n } from "../../../composables/useI18n";
 import { catalog, filters, filterCatalog } from "./catalog";
+import { links, publishedDemo, projectRepository } from "./projectLinks.js";
 const { t } = useI18n();
 const route = useRoute(), router = useRouter();
 const focused = computed(() => catalog.find(p => p.slug === route.query.project));
@@ -80,9 +81,9 @@ function clear() {
       </article>
     </div>
     <div class="more">
-      <a href="https://github.com/Lomchas/portfolio-fullstack-ia/blob/main/docs/CASOS.md" target="_blank" rel="noopener noreferrer">{{ t("projects.guide") }} ↗</a>
-      <a href="https://portfolio-fullstack-ia.vercel.app/" target="_blank" rel="noopener noreferrer">CRM · Next.js ↗</a>
-      <a href="https://github.com/Lomchas/portfolio-fullstack-ia" target="_blank" rel="noopener noreferrer">portfolio-fullstack-ia ↗</a>
+      <a :href="links.guide" target="_blank" rel="noopener noreferrer">{{ t("projects.guide") }} ↗</a>
+      <a :href="publishedDemo" target="_blank" rel="noopener noreferrer">CRM · Next.js ↗</a>
+      <a :href="projectRepository" target="_blank" rel="noopener noreferrer">portfolio-fullstack-ia ↗</a>
     </div>
   </section>
 </template>
