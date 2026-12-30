@@ -35,3 +35,12 @@ test('each project has a distinct documented case anchor', () => {
   assert.equal(new Set(catalog.map(p => p.guide)).size, 8)
   for (const p of catalog) assert.match(p.guide, /docs\/CASOS\.md#/)
 })
+
+test('source preview does not advertise a candidate as a published demo', async () => {
+  const { projectLinks, publishedDemo } = await import('../src/components/views/web-portfolio/projectLinks.js');
+  const candidate = projectLinks('dot/portfolio-integrated-20261230');
+  assert.match(candidate.guide, /blob\/dot\/portfolio-integrated-20261230\/docs\/CASOS\.md$/);
+  assert.match(candidate.source('example'), /tree\/dot\/portfolio-integrated-20261230\/example$/);
+  assert.equal(candidate.demo('ruta'), publishedDemo + 'lab/ruta/index.html');
+  assert.match(projectLinks('../../other').guide, /blob\/main\/docs\/CASOS\.md$/);
+});

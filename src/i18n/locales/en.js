@@ -353,6 +353,8 @@ title: "This is automation: watch the robot work",
   },
   },
   contact: {
+    sendSuccess: "Message sent.",
+    sendFailure: "Delivery could not be confirmed. Please try again later.",
     eyebrow: "— Contact me",
     title: "Let's build something together",
     lead: "Have a project, an idea or an automation in mind? Tell me about it and I'll get back to you fast.",

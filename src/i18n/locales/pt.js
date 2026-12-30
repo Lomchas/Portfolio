@@ -353,6 +353,8 @@ title: "Isto é automatizar: veja o robô trabalhar",
   },
   },
   contact: {
+    sendSuccess: "Mensagem enviada.",
+    sendFailure: "Não foi possível confirmar o envio. Tente novamente mais tarde.",
     eyebrow: "— Contato",
     title: "Vamos construir algo juntos",
     lead: "Tem um projeto, uma ideia ou uma automação em mente? Conte comigo e respondo rápido.",
