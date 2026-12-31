@@ -98,6 +98,7 @@
             <input
               id="nameField"
               name="name"
+              maxlength="120"
               type="text"
               placeholder=" "
               v-model.trim="form.name"
@@ -113,6 +114,7 @@
             <input
               id="emailField"
               name="email"
+              maxlength="254"
               type="email"
               placeholder=" "
               v-model.trim="form.email"
@@ -185,9 +187,9 @@ const { t } = useI18n();
 
 /** Validaciones en vivo por campo. */
 const fieldsValid = computed(() => ({
-  name: form.name.length > 0,
-  email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email),
-  message: form.message.trim().length > 0,
+  name: form.name.length > 0 && form.name.length <= 120,
+  email: form.email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email),
+  message: form.message.trim().length > 0 && form.message.length <= 600,
 }));
 
 /** Copia el email al portapapeles con feedback visual. */
@@ -212,6 +214,7 @@ const copyEmail = async () => {
  * Valida y envía el formulario de contacto.
  */
 const onSubmit = async () => {
+  if (loadingForm.value) return;
   // Marca todos los campos como tocados para revelar errores.
   Object.keys(touched).forEach((k) => (touched[k] = true));
 
@@ -222,15 +225,23 @@ const onSubmit = async () => {
   }
 
   loadingForm.value = true;
-  state.contactMe = { ...form };
-
-  const success = await postSendEmail("sendEmail", state);
-
-  if (success) {
-    Object.assign(form, { name: "", email: "", message: "" });
-    Object.keys(touched).forEach((k) => (touched[k] = false));
+  try {
+    const success = await postSendEmail(form);
+    if (success) {
+      Object.assign(form, { name: "", email: "", message: "" });
+      Object.keys(touched).forEach((k) => (touched[k] = false));
+    }
+    // Never display arbitrary backend or transport messages.
+    const text = success ? t('contact.sendSuccess') : t('contact.sendFailure');
+    try {
+      const Swal = (await import("sweetalert2")).default;
+      await Swal.fire({ text, icon: success ? "success" : "error" });
+    } catch {
+      window.alert(text);
+    }
+  } finally {
+    loadingForm.value = false;
   }
-  loadingForm.value = false;
 };
 </script>
 

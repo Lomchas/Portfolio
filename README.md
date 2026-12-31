@@ -6,6 +6,40 @@
 
 ![Home](docs/screenshots/home.png)
 
+## Catálogo técnico / Technical catalog
+
+- [All eight cases](https://portfolio-daniellosada.vercel.app/web-portfolio)
+- Share a specific project: `/web-portfolio?area=backend&project=reconix` (replace category and slug as appropriate).
+- Filter by area or search by project name and technology. Existing CV links such as `?area=mobile` remain supported.
+- Each case identifies the workflow, verifiable output, pilot limitations, sample data, project source and case guide. These are demonstrators, not evidence of corporate deployment.
+
+Local verification (Node 22+):
+
+```sh
+npm ci
+node --test tests/*.test.mjs
+npm run build
+```
+
+Optional browser smoke test (Playwright and Chromium installed locally): `node tests/catalog-browser.mjs`.
+Set `CHROMIUM_PATH` only when using a custom browser executable. For an isolated Playwright install use `npx playwright install chromium --only-shell` after installing Playwright in your local test environment; this is not required for the build.
+
+### Source and release references
+
+Production source links default to the project repository's `main`; its eight demo
+paths and case guide exist on that branch. An isolated preview build may set
+`VITE_PORTFOLIO_SOURCE_REF=dot/portfolio-integrated-20261230` to inspect the candidate
+source and guide, but the demo URLs remain the existing published URLs (not the
+candidate deployment). Do not set the variable in production to advertise the
+candidate unless separately verified. Once the candidate is approved, merged and
+the demo deployment is verified, keep/reset the source reference to `main`.
+Preview settings do not launch or deploy either repository.
+
+The contact form sends only name, email and message to the existing API. It does
+not log or globally retain the payload, and avoids rendering raw API errors.
+The backend was not changed or contacted during testing; server-side validation,
+spam controls, delivery semantics and data retention require backend-owner review.
+
 ## 📖 Table of Contents
 - [✨ Features](#-features)
 - [🖼️ Screenshots](#️-screenshots)

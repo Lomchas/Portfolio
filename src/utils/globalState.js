@@ -18,7 +18,6 @@ import { reactive } from "vue";
  * @property {string|null} error  - Último mensaje de error producido.
  * @property {boolean} loading    - Indica si hay peticiones en curso.
  * @property {Array}  areaName    - Nombres de las áreas de skills (claves de `languages`).
- * @property {Object} contactMe   - Datos del formulario de contacto en curso.
  */
 const globalState = reactive({
   languages: [],
@@ -27,7 +26,6 @@ const globalState = reactive({
   error: null,
   loading: true,
   areaName: [],
-  contactMe: {},
 });
 
 /**
