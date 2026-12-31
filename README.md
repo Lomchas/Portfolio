@@ -35,6 +35,10 @@ candidate unless separately verified. Once the candidate is approved, merged and
 the demo deployment is verified, keep/reset the source reference to `main`.
 Preview settings do not launch or deploy either repository.
 
+V6 release gate: promote this site candidate only after the suite's public
+`/lab/operaciones/index.html` guide is deployed and verified. Until then,
+this site change remains pending publication.
+
 The contact form sends only name, email and message to the existing API. It does
 not log or globally retain the payload, and avoids rendering raw API errors.
 The backend was not changed or contacted during testing; server-side validation,

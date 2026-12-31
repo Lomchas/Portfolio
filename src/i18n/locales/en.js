@@ -52,7 +52,7 @@ export default {
   },
   projects: {
     connectedGuideTitle: "Connected cases",
-    connectedGuideVersion: "V6 guide · available when the suite is published",
+    connectedGuideVersion: "V6 guide · synthetic cases",
     connectedGuideDescription: "Three journeys with fictional data: receiving and replenishment, collection review, and dispatch planning. Guide in Spanish.",
     connectedGuideAction: "Open V6 guide",
     all: "All",

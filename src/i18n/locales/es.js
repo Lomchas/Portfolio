@@ -52,7 +52,7 @@ export default {
   },
   projects: {
     connectedGuideTitle: "Casos conectados",
-    connectedGuideVersion: "Guía V6 · disponible con la publicación de la suite",
+    connectedGuideVersion: "Guía V6 · casos sintéticos",
     connectedGuideDescription: "Tres recorridos con datos ficticios: recepción y reposición, revisión de cobros, y planificación de despacho.",
     connectedGuideAction: "Abrir guía V6",
     all: "Todos",

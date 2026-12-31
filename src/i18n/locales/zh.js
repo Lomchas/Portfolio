@@ -52,7 +52,7 @@ export default {
   },
   projects: {
     connectedGuideTitle: "关联案例",
-    connectedGuideVersion: "V6 指南 · 套件发布后可用",
+    connectedGuideVersion: "V6 指南 · 模拟案例",
     connectedGuideDescription: "三个虚构数据流程：收货与补货、收款核对、配送计划。指南为西班牙语。",
     connectedGuideAction: "打开 V6 指南",
     all: "全部",
