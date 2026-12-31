@@ -80,7 +80,12 @@
       </aside>
 
       <!-- ---- Panel derecho: formulario moderno ---- -->
-      <section class="contact-form-panel" v-reveal="120">
+      <section v-if="isCommercial" class="contact-form-panel">
+        <h2>{{ contactCopy.openDraft }}</h2><p>{{ contactCopy.contactLead }}</p>
+        <a :href="'mailto:'+publicEmail">{{ publicEmail }}</a>
+        <router-link to="/ai-integrations#resumen">{{ contactCopy.primary }} ↗</router-link>
+      </section>
+      <section v-else class="contact-form-panel" v-reveal="120">
         <!-- Spinner CSS propio (nada de GIFs externos). -->
         <div class="form-loading" v-if="loadingForm">
           <span class="spinner" aria-hidden="true"></span>
@@ -164,6 +169,8 @@ import { ref, reactive, computed } from "vue";
 import { useState } from "../../../utils/globalState";
 import { postSendEmail } from "../../../controllers/postSendEmail";
 import { useI18n } from "../../../composables/useI18n";
+import {commercialMode,publicEmail} from "../ai-integrations/opportunity.js";
+import {modeCopy} from "../ai-integrations/commercialCopy.js";
 import illustration4 from "../../../assets/illustrations/illustration4.png";
 
 /** Datos del formulario (reactive: no necesita .value en el template). */
@@ -183,7 +190,9 @@ const loadingForm = ref(false);
 const copied = ref(false);
 
 const state = useState();
-const { t } = useI18n();
+const { t,locale } = useI18n();
+const isCommercial=commercialMode(import.meta.env);
+const contactCopy=computed(()=>modeCopy(locale.value,true));
 
 /** Validaciones en vivo por campo. */
 const fieldsValid = computed(() => ({
@@ -214,7 +223,7 @@ const copyEmail = async () => {
  * Valida y envía el formulario de contacto.
  */
 const onSubmit = async () => {
-  if (loadingForm.value) return;
+  if (isCommercial || loadingForm.value) return;
   // Marca todos los campos como tocados para revelar errores.
   Object.keys(touched).forEach((k) => (touched[k] = true));
 

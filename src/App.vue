@@ -4,7 +4,7 @@
     <Nav :small-navbar="isSmall" />
     <!-- v-if desmonta el spinner del DOM cuando no se necesita
          (libera nodos/memoria en vez de solo ocultarlo). -->
-    <Loading v-if="state.loading && $route.name !== 'web-portfolio'" />
+    <Loading v-if="state.loading && !['web-portfolio','ai-integrations'].includes($route.name)" />
     <RouterView v-slot="{ Component }">
       <Transition name="page" mode="out-in">
         <component :is="Component" />
