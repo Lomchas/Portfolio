@@ -21,6 +21,7 @@ export function calculateOpportunity(input){
  if(volume===null||people===null||current===null||low===null||base===null||high===null||(!costBlank&&cost===null))return {ok:false,error:"inputs"};
  if(!(low>=base&&base>=high))return {ok:false,error:"scenarios"};
  const teamVolume=volume*people;
+ if(teamVolume>1000000)return {ok:false,error:"inputs"};
  const currentHours=teamVolume*current/60;
  const scenarios={};
  for(const [key,minutes] of Object.entries({low,base,high})){
@@ -51,5 +52,28 @@ export function siteOrigin(env={}){
  if(!commercialMode(env))return personalOrigin;
  const s=env.VITE_SITE_ORIGIN;
  if(typeof s!=="string"||!/^https:\/\/[A-Za-z0-9.-]+(?::\d+)?$/.test(s))return null;
- try{const u=new URL(s);return u.hostname.endsWith(".vercel.app")||u.hostname==="localhost"?null:u.origin;}catch{return null;}
+ try{
+  const u=new URL(s),h=u.hostname.toLowerCase();
+  // Only explicitly configured public HTTPS hostnames; reject local/IP and Vercel.
+  if(!/^[a-z0-9-]+(?:\.[a-z0-9-]+)+$/.test(h)||/^\d+(?:\.\d+)+$/.test(h)||!/[a-z]/.test(h.split(".").at(-1))||
+     h==="vercel.app"||h.endsWith(".vercel.app")||/\.(?:local|localhost|internal|test|invalid)$/.test(h))return null;
+  return u.origin;
+ }catch{return null;}
+}
+
+export function buildSummary({copy,answers,estimate,includeEstimate=false,commercial=false,format=String}){
+ const lines=commercial?[copy.draftIntro,copy.draftSummary]:[copy.draftSummary];
+ const chosen=diagnose(answers);
+ if(chosen){
+   lines.push(...Object.keys(questions).map(k=>copy.questionLabels[k]+": "+copy.options[k][chosen[k]]),
+    copy.recommendation+": "+copy.diagnosticNext[chosen.next]);
+ }else lines.push(copy.genericDraft);
+ if(includeEstimate){
+   const r=calculateOpportunity(estimate);
+   if(r.ok){
+    lines.push(copy.draftEstimate.replace("{volume}",format(r.teamVolume)).replace("{current}",format(r.currentHours)).replace("{base}",format(r.scenarios.base.capacityHours)));
+    lines.push(copy.current+": "+format(estimate.current),...["low","base","high"].map(k=>copy[k]+": "+format(r.scenarios[k].minutes)));
+   }
+ }
+ return lines.join("\n");
 }

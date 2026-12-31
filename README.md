@@ -176,3 +176,11 @@ Deployment checklist (only after owner approves host):
   using any new contact or analytics integration.
 
 Tests: `node --test tests/*.test.mjs`, default and commercial builds, `npm audit`.
+
+Optional browser smoke (both builds required): `node tests/commercial-browser.mjs`.
+Install Playwright in your local test environment, or use an existing installation;
+set `CHROMIUM_PATH` if using a custom browser executable and `SCREENSHOT_DIR`
+to an existing folder to save screenshots. The smoke runs each built variant
+at 1366×900 and 390×844, tests the assessment, editable calculator, TXT download,
+reviewed draft, reset and contact-form gate, and aborts external requests so no
+messages are sent and profile-backend outages cannot affect the hub test.

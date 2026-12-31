@@ -2,7 +2,7 @@
 import { computed, reactive, ref, watch } from "vue";
 import { useI18n } from "../../../composables/useI18n";
 import { modeCopy } from "./commercialCopy.js";
-import { areas, questions, defaultDiagnostic, defaultEstimate, diagnose, calculateOpportunity, draftLink, commercialMode, docsReady, docsBase, documentationLink } from "./opportunity.js";
+import { areas, questions, defaultDiagnostic, defaultEstimate, diagnose, calculateOpportunity, draftLink, commercialMode, docsReady, docsBase, documentationLink, buildSummary } from "./opportunity.js";
 
 const { locale }=useI18n();
 const isCommercial=commercialMode(import.meta.env);
@@ -21,21 +21,20 @@ const money=n=>n===null?c.value.nCost:new Intl.NumberFormat(locale.value,{style:
 const recommendation=computed(()=>result.value?c.value.diagnosticNext[result.value.next]:"");
 const uri=computed(()=>isCommercial?draftLink(c.value.draftSubject,draft.value,{confirmed:!!draft.value}):null);
 function prepare(){
- const lines=[isCommercial?c.value.draftIntro:c.value.draftSummary];
- if(result.value){
-  lines.push(c.value.draftSummary,...qKeys.map(k=>c.value.questionLabels[k]+": "+label(k,diagnostic[k])),
-    c.value.recommendation+": "+recommendation.value);
- }else lines.push(c.value.genericDraft);
- if(includeEstimate.value&&calculated.value.ok){
-  const r=calculated.value;
-  lines.push(c.value.draftEstimate.replace("{volume}",format(r.teamVolume)).replace("{current}",format(r.currentHours)).replace("{base}",format(r.scenarios.base.capacityHours)));
- }
- draft.value=lines.join("\n");copyStatus.value="";
+ draft.value=buildSummary({copy:c.value,answers:diagnostic,estimate,includeEstimate:includeEstimate.value,commercial:isCommercial,format});
+ copyStatus.value="";
 }
 function reset(){
  Object.assign(diagnostic,defaultDiagnostic());Object.assign(estimate,defaultEstimate());requested.value=false;includeEstimate.value=false;draft.value="";copyStatus.value="";
 }
 watch([diagnostic,estimate,includeEstimate,locale],()=>{draft.value="";copyStatus.value="";},{deep:true});
+function downloadSummary(){
+ if(!draft.value)return;
+ const url=URL.createObjectURL(new Blob([draft.value],{type:"text/plain;charset=utf-8"}));
+ const a=document.createElement("a");
+ a.href=url;a.download="evaluacion-automatizacion.txt";a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
 async function copyDraft(){
  try{await navigator.clipboard.writeText(draft.value);copyStatus.value=c.value.copied;}
  catch{copyStatus.value=c.value.copyFail;}
@@ -154,14 +153,14 @@ async function copyDraft(){
           <ul v-if="showDocs" class="doc-links" :aria-label="c.docsNote"><li v-for="slug in caseModules[i]" :key="slug"><a :href="documentationLink(slug)" target="_blank" rel="noopener noreferrer">{{ slug }} ↗</a></li></ul>
         </article>
       </div>
-      <div class="actions"><a class="hub-secondary" :href="caseBase" target="_blank" rel="noopener noreferrer">{{ c.cases }} ↗</a><a v-if="showDocs" class="hub-secondary" :href="docsBase+'index.html'" target="_blank" rel="noopener noreferrer">{{ c.docs }} ↗</a><router-link class="hub-secondary" to="/web-portfolio">{{ c.folio }} ↗</router-link></div>
+      <div class="actions"><a class="hub-secondary" :href="caseBase" target="_blank" rel="noopener noreferrer">{{ c.cases }} ↗</a><a v-if="showDocs" class="hub-secondary" :href="docsBase+'index.html'" target="_blank" rel="noopener noreferrer">{{ c.docs }} ↗</a><a v-if="showDocs" class="hub-secondary" :href="documentationLink('piloto-empresarial')" target="_blank" rel="noopener noreferrer">{{ c.pilotDoc }} ↗</a><router-link class="hub-secondary" to="/web-portfolio">{{ c.folio }} ↗</router-link></div>
     </section>
 
     <section class="hub-section summary" id="resumen" aria-labelledby="contact-title">
       <p class="eyebrow">06 / {{ c.nav }}</p><h2 id="contact-title">{{ c.contactTitle }}</h2><p>{{ c.contactLead }}</p>
       <label class="checkbox"><input type="checkbox" v-model="includeEstimate" :disabled="!calculated.ok">{{ c.include }}</label>
       <div class="actions"><button class="hub-primary" type="button" @click="prepare">{{ c.prepare }}</button><button type="button" class="hub-secondary" @click="reset">{{ c.clear }}</button></div>
-      <div v-if="draft" class="draft-panel" aria-live="polite"><p>{{ c.draftReady }}</p><pre tabindex="0">{{ draft }}</pre><div class="actions"><button @click="copyDraft" type="button" class="hub-secondary">{{ c.copy }}</button><a v-if="uri" class="hub-primary" :href="uri">{{ c.openDraft }} ↗</a></div><p role="status" class="privacy">{{ copyStatus }}</p></div>
+      <div v-if="draft" class="draft-panel" aria-live="polite"><p>{{ c.draftReady }}</p><pre tabindex="0">{{ draft }}</pre><div class="actions"><button @click="copyDraft" type="button" class="hub-secondary">{{ c.copy }}</button><button @click="downloadSummary" type="button" class="hub-secondary">{{ c.download }}</button><a v-if="uri" class="hub-primary" :href="uri">{{ c.openDraft }} ↗</a></div><p role="status" class="privacy">{{ copyStatus }}</p></div>
       <router-link v-if="isCommercial" class="hub-secondary" to="/contact-me">{{ c.contactRoute }} ↗</router-link>
       <p class="privacy">{{ c.readPrivacy }}</p>
     </section>

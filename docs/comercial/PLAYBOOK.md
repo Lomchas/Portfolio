@@ -133,8 +133,8 @@ Un comercio recibe 300 registros de cobro al mes. Cada cruce manual consume 8 mi
 **Demostraciones de portafolio afines, no contratos implementados:**
 - [Cobros: CRM → Reconix · guía V6](https://portfolio-fullstack-ia.vercel.app/lab/operaciones/index.html): ejemplo ficticio de COP 1.190.000 en obligaciones, COP 357.000 con revisión confirmada y COP 833.000 pendientes; no es dinero recibido, ahorro ni resultado real.
 - [Recepción, calidad e inventario · guía V6](https://portfolio-fullstack-ia.vercel.app/lab/operaciones/index.html): recepción sintética de 30 unidades, 27 disponibles y 3 diferencias; muestra trazabilidad y revisión.
-- [Planificación de despacho · guía V6](https://portfolio-fullstack-ia.vercel.app/lab/operaciones/index.html): carga ficticia de 7 bultos, capacidad 5; dos grupos seleccionados de 5 y 2, recorridos de 30 y 16 km calculados con matriz de ejemplo, no transporte real. 
-- [Repositorio y casos](https://github.com/Lomchas/portfolio-fullstack-ia/blob/main/docs/CASOS.md): evidencia técnica, pruebas, datos de ejemplo y límites. 
+- [Planificación de despacho · guía V6](https://portfolio-fullstack-ia.vercel.app/lab/operaciones/index.html): carga ficticia de 7 bultos, capacidad 5; dos grupos seleccionados de 5 y 2, recorridos de 30 y 16 km calculados con matriz de ejemplo, no transporte real.
+- [Repositorio y casos](https://github.com/Lomchas/portfolio-fullstack-ia/blob/main/docs/CASOS.md): evidencia técnica, pruebas, datos de ejemplo y límites.
 - El piloto empresarial de la suite se ejecuta localmente con datos sintéticos; no se ofrece como sistema alojado multiempresa de producción. Mostrarlo localmente o en captura con datos ficticios, no exponerlo para una prueba pública.
 
 ## 9. Plan de adquisición y aprendizaje de 30 días
