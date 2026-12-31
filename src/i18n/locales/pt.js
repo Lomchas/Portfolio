@@ -51,6 +51,10 @@ export default {
     },
   },
   projects: {
+    connectedGuideTitle: "Casos conectados",
+    connectedGuideVersion: "Guia V6 · casos sintéticos",
+    connectedGuideDescription: "Três percursos com dados fictícios: recebimento e reposição, revisão de cobranças e planejamento de despacho. Guia em espanhol.",
+    connectedGuideAction: "Abrir guia V6",
     all: "Todos",
     filterLabel: "Filtrar por área",
     search: "Buscar por tecnologia ou nome",

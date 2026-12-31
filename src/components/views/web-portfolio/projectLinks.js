@@ -2,6 +2,7 @@
  * build can point at a candidate branch without changing the public demo. */
 export const projectRepository = "https://github.com/Lomchas/portfolio-fullstack-ia";
 export const publishedDemo = "https://portfolio-fullstack-ia.vercel.app/";
+export const connectedGuide = publishedDemo + "lab/operaciones/index.html";
 export function projectLinks(ref = "main") {
   // Ref is build configuration, never a route query or user input.
   const safeRef = typeof ref === "string" && /^[A-Za-z0-9][A-Za-z0-9._/-]*$/.test(ref) && !ref.includes("..") && !ref.endsWith("/") ? ref : "main";

@@ -51,6 +51,10 @@ export default {
     },
   },
   projects: {
+    connectedGuideTitle: "Connected cases",
+    connectedGuideVersion: "V6 guide · synthetic cases",
+    connectedGuideDescription: "Three journeys with fictional data: receiving and replenishment, collection review, and dispatch planning. Guide in Spanish.",
+    connectedGuideAction: "Open V6 guide",
     all: "All",
     filterLabel: "Filter by discipline",
     search: "Search by technology or name",

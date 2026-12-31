@@ -28,7 +28,8 @@ const entries = [
 ];
 export const categories = ["frontend", "backend", "mobile", "automation"];
 export const filters = ["all", ...categories];
-const anchors = ["1-norte--cubrir-faltantes-sin-comprar", "2-órbita--evitar-una-doble-asignación", "3-reconix--investigar-un-cobro-duplicado", "4-ruta--entregar-una-hoja-de-despacho", "5-campo--verificar-una-corrección-en-recepción", "6-conteo--auditar-existencias-sin-sesgar-el-conteo", "7-guardia--entregar-un-turno-sin-duplicar-incidentes", "8-abasto--comprar-con-presupuesto-limitado"];
+// Verified against the rendered GitHub CASOS.md heading IDs. Recheck when updating the suite.
+const anchors = ["1-norte--cubrir-faltantes-sin-comprar", "2-órbita--resolver-cruces-de-agenda", "3-reconix--investigar-un-cobro-duplicado", "4-ruta--preparar-despacho", "5-campo--verificar-recepción-offline", "6-conteo--auditar-existencias-sin-sesgo", "7-guardia--entregar-turno", "8-abasto--reponer-con-presupuesto-limitado"];
 export const catalog = entries.map(([slug, name, category, stack, path], index) => ({
   slug,
   name,
