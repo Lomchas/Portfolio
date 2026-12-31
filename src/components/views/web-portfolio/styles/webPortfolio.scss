@@ -203,3 +203,43 @@ details p {
   .search input { flex-basis: 100%; width: 100%; }
   .filters button { min-height: 44px; }
 }
+
+.connected-guide {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 24px 0 8px;
+  padding: clamp(15px, 3vw, 24px);
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+.connected-guide > div { flex: 1 1 310px; min-width: 0; }
+.connected-guide .guide-tag {
+  color: var(--text);
+  opacity: .82;
+  font-size: 12px;
+  font-weight: 650;
+  margin: 0 0 6px;
+}
+.connected-guide h2 { font-size: clamp(20px, 3vw, 28px); margin: 0 0 6px; }
+.connected-guide .guide-description { font-size: 15px; margin: 0; overflow-wrap: anywhere; }
+.connected-guide .guide-cta {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 9px 18px;
+  border-radius: 12px;
+  background: linear-gradient(120deg, #315bcb, #7040bc);
+  color: #fff;
+  text-align: center;
+}
+.connected-guide .guide-cta:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+@media (max-width: 480px) {
+  .connected-guide .guide-cta { width: 100%; }
+}

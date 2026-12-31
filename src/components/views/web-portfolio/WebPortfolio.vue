@@ -3,7 +3,7 @@ import { computed } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { useI18n } from "../../../composables/useI18n";
 import { catalog, filters, filterCatalog } from "./catalog";
-import { links, publishedDemo, projectRepository } from "./projectLinks.js";
+import { links, publishedDemo, projectRepository, connectedGuide } from "./projectLinks.js";
 const { t } = useI18n();
 const route = useRoute(), router = useRouter();
 const focused = computed(() => catalog.find(p => p.slug === route.query.project));
@@ -35,6 +35,14 @@ function clear() {
       <p class="intro-note">{{ t("projects.catalogNote") }}</p></div>
       <router-link to="/cv">{{ t("cv.title") }} ↗</router-link>
     </div>
+    <section class="connected-guide" aria-labelledby="connected-guide-title">
+      <div>
+        <p class="guide-tag">{{ t("projects.connectedGuideVersion") }}</p>
+        <h2 id="connected-guide-title">{{ t("projects.connectedGuideTitle") }}</h2>
+        <p class="guide-description">{{ t("projects.connectedGuideDescription") }}</p>
+      </div>
+      <a class="guide-cta" :href="connectedGuide" target="_blank" rel="noopener noreferrer">{{ t("projects.connectedGuideAction") }} ↗</a>
+    </section>
     <div class="filters" role="group" :aria-label="t('projects.filterLabel')">
       <button v-for="key in filters" :key="key" :aria-pressed="key === current" @click="choose(key)">
         {{ t("projects." + key) }}

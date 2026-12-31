@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { catalog, categories, filters, filterCatalog } from '../src/components/views/web-portfolio/catalog.js'
 
 test('each discipline features two unique projects', () => {
@@ -17,7 +17,7 @@ test('demos have images and link directly to project source', () => {
 test('all locales include project descriptions and labels', async () => {
   for (const locale of ['es','en','pt','zh']) {
     const { default: messages } = await import('../src/i18n/locales/' + locale + '.js')
-    for (const key of [...categories,'launch','gallery','quickTest','guide', 'all', 'filterLabel', 'search', 'searchHint', 'clear', 'results', 'empty', 'screenshot', 'workflow', 'evidence', 'limits', 'caseGuide', 'detailsLink', 'catalogNote', ...catalog.flatMap(p => [p.slug,p.slug+'Try',p.slug+'Evidence',p.slug+'Limit'])]) {
+    for (const key of [...categories,'launch','gallery','quickTest','guide', 'all', 'filterLabel', 'search', 'searchHint', 'clear', 'results', 'empty', 'screenshot', 'workflow', 'evidence', 'limits', 'caseGuide', 'detailsLink', 'catalogNote', 'connectedGuideTitle', 'connectedGuideVersion', 'connectedGuideDescription', 'connectedGuideAction', ...catalog.flatMap(p => [p.slug,p.slug+'Try',p.slug+'Evidence',p.slug+'Limit'])]) {
       assert.ok(messages.projects[key],locale + ' ' + key)
     }
   }
@@ -58,3 +58,14 @@ test('source preview does not advertise a candidate as a published demo', async 
   assert.equal(candidate.demo('ruta'), publishedDemo + 'lab/ruta/index.html');
   assert.match(projectLinks('../../other').guide, /blob\/main\/docs\/CASOS\.md$/);
 });
+
+test('connected guide points to coordinated V6 publication, without changing the eight cards or CV', async () => {
+  const { connectedGuide } = await import('../src/components/views/web-portfolio/projectLinks.js')
+  assert.equal(connectedGuide,'https://portfolio-fullstack-ia.vercel.app/lab/operaciones/index.html')
+  assert.equal(catalog.length,8)
+  assert.ok(!catalog.some(p=>p.demo===connectedGuide))
+  const vue=readFileSync('src/components/views/web-portfolio/WebPortfolio.vue','utf8')
+  assert.match(vue, /:href="connectedGuide"/)
+  assert.match(vue, /aria-labelledby="connected-guide-title"/)
+  assert.match(vue, /<router-link to="\/cv">/)
+})
