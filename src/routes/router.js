@@ -13,6 +13,8 @@
  *    porque respeta la navegación atrás/adelante del navegador).
  */
 import { createRouter, createWebHistory } from "vue-router";
+import { commercialMode, siteOrigin } from "../components/views/ai-integrations/opportunity.js";
+const commercial = commercialMode(import.meta.env);
 
 /**
  * Definición de rutas.
@@ -65,9 +67,9 @@ const routes = [
     name: "ai-integrations",
     component: () => import("../components/views/ai-integrations/AiIntegrations.vue"),
     meta: {
-      title: "Services — Automation & AI for Businesses — Daniel Losada",
+      title: commercial ? "Business Process Automation — Daniel Losada" : "Automation Methodology — Daniel Losada",
       description:
-        "Workflow automation and AI integration for micro and small businesses. Free quote in under 24h.",
+        "Workflow automation methodology, editable process scenarios and reproducible synthetic demonstrations.",
     },
   },
   {
@@ -76,7 +78,7 @@ const routes = [
     component: () => import("../components/views/contact-me/ContactMe.vue"),
     meta: {
       title: "Contact — Daniel Losada",
-      description: "Get in touch: email, WhatsApp, LinkedIn or the contact form.",
+      description: commercial ? "Contact Daniel through your own email application." : "Professional contact: email, WhatsApp, LinkedIn or the contact form.",
     },
   },
   // Ruta de respaldo: cualquier URL desconocida redirige al home.
@@ -89,7 +91,8 @@ const router = createRouter({
   // Clase CSS aplicada al enlace cuya ruta coincide exactamente.
   linkExactActiveClass: "active",
   // Al navegar, vuelve siempre al inicio de la página.
-scrollBehavior() {
+scrollBehavior(to) {
+    if (to.hash) return { el: to.hash, top: 90 };
     return { top: 0 };
   },
 });
@@ -99,7 +102,7 @@ scrollBehavior() {
  * con el meta de la ruta activa. Sin esto, compartir cualquier URL
  * interna mostraría siempre el título genérico del index.html.
  */
-const SITE_URL = "https://portfolio-daniellosada.vercel.app";
+const SITE_URL = siteOrigin(import.meta.env);
 const setMeta = (selector, attr, content) => {
   const el = document.querySelector(selector);
   if (el) el.setAttribute(attr, content);
@@ -112,7 +115,10 @@ router.afterEach((to) => {
     setMeta('meta[name="description"]', "content", description);
     setMeta('meta[property="og:title"]', "content", title ?? "");
     setMeta('meta[property="og:description"]', "content", description);
-    setMeta('meta[property="og:url"]', "content", SITE_URL + to.path);
+    if (SITE_URL) {
+      setMeta('meta[property="og:url"]', "content", SITE_URL + to.path);
+      setMeta('link[rel="canonical"]', "href", SITE_URL + to.path);
+    }
   }
 });
 

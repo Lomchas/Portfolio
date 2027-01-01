@@ -4,6 +4,8 @@ import { useRoute, useRouter } from "vue-router";
 import { useI18n } from "../../../composables/useI18n";
 import { catalog, filters, filterCatalog } from "./catalog";
 import { links, publishedDemo, projectRepository, connectedGuide } from "./projectLinks.js";
+import { docsReady, documentationLink } from "../ai-integrations/opportunity.js";
+const showDocs=docsReady(import.meta.env);
 const { t } = useI18n();
 const route = useRoute(), router = useRouter();
 const focused = computed(() => catalog.find(p => p.slug === route.query.project));
@@ -82,6 +84,7 @@ function clear() {
             <a target="_blank" rel="noopener noreferrer" :href="project.demo" :aria-label="t('projects.launch') + ' · ' + project.name + ' ↗'">{{ t("projects.launch") }} ↗</a>
             <a target="_blank" rel="noopener noreferrer" :href="project.source" :aria-label="'GitHub · ' + project.name + ' ↗'">GitHub ↗</a>
             <a target="_blank" rel="noopener noreferrer" :href="project.guide" :aria-label="t('projects.caseGuide') + ' · ' + project.name + ' ↗'">{{ t("projects.caseGuide") }} ↗</a>
+            <a v-if="showDocs" :href="documentationLink(project.slug)" target="_blank" rel="noopener noreferrer">{{ t("projects.documentation") }} ↗</a>
             <button v-if="!focused" :aria-label="t('projects.detailsLink') + ' · ' + project.name" @click="selectProject(project)">{{ t("projects.detailsLink") }}</button>
             <button v-else @click="clear">{{ t("projects.all") }}</button>
           </div>

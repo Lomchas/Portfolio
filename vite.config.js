@@ -14,7 +14,9 @@ import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
 
 // https://vitejs.dev/config/
-export default defineConfig({
+export default defineConfig(({mode}) => {
+  if(mode === "commercial" && process.env.VERCEL) throw new Error("Commercial mode is not permitted on Vercel in this project.");
+  return {
   plugins: [vue()],
   build: {
     target: "es2019",
@@ -32,5 +34,6 @@ export default defineConfig({
       },
     },
   },
+  };
 });
 

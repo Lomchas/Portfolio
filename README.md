@@ -139,3 +139,48 @@ Ver sección [Screenshots](#️-screenshots) arriba.
 - Sitio web: [portfolio-daniellosada.vercel.app](https://portfolio-daniellosada.vercel.app/)
 
 ¡Gracias por visitar mi portafolio! 🚀
+
+## Automation hub: personal vs commercial builds
+
+The default `npm run build` produces the educational/personal portfolio at `dist`:
+fictional examples, local calculator and summary, **no solicitation or sales-contact
+handoff on the automation page**. Vercel Hobby remains this personal mode.
+
+For an independently approved commercial host (for example, a commercial-use
+eligible Netlify Free account with hard limits), use `npm run build:commercial`.
+This explicit command selects Vite's `commercial` mode and sets
+`VITE_COMMERCIAL_MODE=true`, producing **dist-commercial**; default Vite builds
+cannot activate this UI solely from the flag. This project rejects commercial
+mode in Vercel's environment. Commercial contact uses an explicitly reviewed
+mailto draft; the legacy contact form does not POST in commercial mode.
+Neither mode stores assessment input, sends it to a server, uses analytics or
+automatically sends a message. Existing public profile data may still be loaded.
+The calculator is illustrative capacity, not a quote, ROI or guaranteed savings.
+
+Deployment checklist (only after owner approves host):
+- Confirm commercial-use eligibility, free hard quota and no paid auto-recharge.
+- Confirm the actual HTTPS public origin; then supply `VITE_SITE_ORIGIN` to the
+  commercial build (e.g. via host environment settings, **not** a guessed URL).
+  Without this value the commercial artifact removes canonical/OG URL and sitemap,
+  disallows crawling, and is only a review artifact.
+- Netlify build command: `npm run build:commercial`; publish directory:
+  `dist-commercial`. The Vercel production build command stays `npm run build`.
+  `public/_redirects` supports deep SPA routes; `public/_headers` includes basic
+  security headers. No account, billing, API key or deployment is created here.
+- The suite’s V7 documentation is published and verified. Links are enabled by
+  default in both builds. Set `VITE_SUITE_DOCS_READY=false` only to temporarily
+  hide them if a rollback makes the V7 guides unavailable; V6 cases remain.
+- Verify directly in the deployed commercial origin: home, /ai-integrations,
+  /contact-me (no POST), /cv, /web-portfolio, calculator & mailto draft.
+  Do not send a real test message. Confirm consent and privacy practices before
+  using any new contact or analytics integration.
+
+Tests: `node --test tests/*.test.mjs`, default and commercial builds, `npm audit`.
+
+Optional browser smoke (both builds required): `node tests/commercial-browser.mjs`.
+Install Playwright in your local test environment, or use an existing installation;
+set `CHROMIUM_PATH` if using a custom browser executable and `SCREENSHOT_DIR`
+to an existing folder to save screenshots. The smoke runs each built variant
+at 1366×900 and 390×844, tests the assessment, editable calculator, TXT download,
+reviewed draft, reset and contact-form gate, and aborts external requests so no
+messages are sent and profile-backend outages cannot affect the hub test.
