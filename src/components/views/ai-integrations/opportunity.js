@@ -43,7 +43,8 @@ export function draftLink(subject,body,{confirmed=false}={}){
 }
 // Two explicit gates: default/preview Vite mode cannot activate commercial solicitation.
 export function commercialMode(env={}){return env.MODE==="commercial"&&env.VITE_COMMERCIAL_MODE==="true";}
-export function docsReady(env={}){return env.VITE_SUITE_DOCS_READY==="true";}
+// V7 guides are published and verified. Explicit false is a rollback switch.
+export function docsReady(env={}){return env.VITE_SUITE_DOCS_READY!=="false";}
 export const docsBase="https://portfolio-fullstack-ia.vercel.app/lab/documentacion/";
 export const documentationSlugs=["campo","guardia","conteo","norte","abasto","crm","reconix","caja","orbita","ruta","piloto-empresarial"];
 export function documentationLink(slug){return documentationSlugs.includes(slug)?docsBase+slug+".html":null;}

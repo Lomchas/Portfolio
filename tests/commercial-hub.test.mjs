@@ -45,7 +45,7 @@ test("commercial mode is explicit; draft handoff never sends and destination can
  assert.equal(uri.split("?")[0],"mailto:"+publicEmail);
  const params=new URLSearchParams(uri.split("?")[1]);assert.equal(params.get("body"),"Área=finanzas & revisión");
  assert.equal(draftLink("bad\nsubject","Body",{confirmed:true}),null);
- assert.equal(docsReady({}),false);assert.equal(docsReady({VITE_SUITE_DOCS_READY:"true"}),true);
+ assert.equal(docsReady({}),true);assert.equal(docsReady({VITE_SUITE_DOCS_READY:"true"}),true);assert.equal(docsReady({VITE_SUITE_DOCS_READY:"false"}),false);
  assert.equal(documentationLink("norte"),"https://portfolio-fullstack-ia.vercel.app/lab/documentacion/norte.html");assert.equal(documentationLink("../x"),null);
 });
 test("four complete locale dictionaries and neutral educational mode; commercial CTA gated and legacy POST blocked",()=>{

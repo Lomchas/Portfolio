@@ -167,9 +167,9 @@ Deployment checklist (only after owner approves host):
   `dist-commercial`. The Vercel production build command stays `npm run build`.
   `public/_redirects` supports deep SPA routes; `public/_headers` includes basic
   security headers. No account, billing, API key or deployment is created here.
-- After the suite's V7 documentation is public and every linked page verified,
-  set `VITE_SUITE_DOCS_READY=true` for both appropriate builds. Until then,
-  connected V6 cases remain available without displaying broken V7 links.
+- The suite’s V7 documentation is published and verified. Links are enabled by
+  default in both builds. Set `VITE_SUITE_DOCS_READY=false` only to temporarily
+  hide them if a rollback makes the V7 guides unavailable; V6 cases remain.
 - Verify directly in the deployed commercial origin: home, /ai-integrations,
   /contact-me (no POST), /cv, /web-portfolio, calculator & mailto draft.
   Do not send a real test message. Confirm consent and privacy practices before
